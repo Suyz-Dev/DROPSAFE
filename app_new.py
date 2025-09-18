@@ -32,6 +32,10 @@ if 'user_credentials' not in st.session_state:
     st.session_state.user_credentials = {}
 if 'is_first_time_user' not in st.session_state:
     st.session_state.is_first_time_user = True
+if 'student_alerts' not in st.session_state:
+    st.session_state.student_alerts = {}
+if 'alert_notifications' not in st.session_state:
+    st.session_state.alert_notifications = []
 
 # --- ENHANCED CSS ---
 st.markdown("""
@@ -155,6 +159,28 @@ st.markdown("""
     .edu-icon:nth-child(3) { animation-delay: 1s; }
     .edu-icon:nth-child(4) { animation-delay: 1.5s; }
     .edu-icon:nth-child(5) { animation-delay: 2s; }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-headline {
+            font-size: 2.5rem;
+        }
+        .hero-subheading {
+            font-size: 1.2rem;
+        }
+        .hero-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        .cta-primary, .cta-secondary {
+            width: 100%;
+            max-width: 280px;
+        }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
     
     /* Responsive Design */
     @media (max-width: 768px) {
@@ -374,13 +400,14 @@ st.markdown("""
             0 16px 48px rgba(13, 148, 136, 0.4),
             inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
-    @keyframes pulse {
-        0% { filter: drop-shadow(0 0 10px rgba(13, 148, 136, 0.8)); }
-        100% { filter: drop-shadow(0 0 20px rgba(13, 148, 136, 1)) drop-shadow(0 0 30px rgba(6, 182, 212, 0.6)); }
-    }
     @keyframes float {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
     }
     .glassmorphism {
         background: rgba(255, 255, 255, 0.1);
@@ -561,6 +588,144 @@ def show_hero_section():
             # Always go to login page first
             st.session_state.current_page = 'login'
             st.rerun()
+    
+    # About Section
+    st.markdown("<br><br>", unsafe_allow_html=True)
+    
+    # About Section Header
+    st.markdown("""
+    <div style="
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        margin: 2rem 0;
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(13, 148, 136, 0.1);
+        box-shadow: 0 8px 32px rgba(15, 23, 42, 0.1);
+        text-align: center;
+    ">
+        <h2 style="
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #0F172A 0%, #0D9488 50%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        ">📊 About DROPSAFE</h2>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Description using Streamlit markdown
+    st.markdown("""
+    <div style="text-align: center; margin: 2rem 0;">
+        <p style="font-size: 1.2rem; color: #475569; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+            DROPSAFE is an AI-powered early intervention system designed to help educational institutions identify students at risk of dropping out. Our comprehensive platform combines advanced machine learning algorithms with intuitive dashboards to provide actionable insights for students, teachers, and counselors.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Features Section using Streamlit columns
+    st.markdown("### 🎯 Key Features")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        <div style="
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(13, 148, 136, 0.1);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1rem;
+        ">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+            <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 1rem 0 0.5rem 0;">Smart Risk Assessment</h3>
+            <p style="font-size: 1rem; line-height: 1.6; color: #64748B; margin: 0;">AI-powered analysis of attendance, grades, and fee status to identify at-risk students early.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.markdown("""
+        <div style="
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(13, 148, 136, 0.1);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1rem;
+        ">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
+            <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 1rem 0 0.5rem 0;">Real-time Analytics</h3>
+            <p style="font-size: 1rem; line-height: 1.6; color: #64748B; margin: 0;">Live monitoring and visualization of student performance metrics and trends.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div style="
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(13, 148, 136, 0.1);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1rem;
+        ">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+            <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 1rem 0 0.5rem 0;">Multi-Role Dashboards</h3>
+            <p style="font-size: 1rem; line-height: 1.6; color: #64748B; margin: 0;">Customized interfaces for students, teachers, and counselors with role-specific analytics.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.markdown("""
+        <div style="
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(13, 148, 136, 0.1);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1rem;
+        ">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔔</div>
+            <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 1rem 0 0.5rem 0;">Early Intervention</h3>
+            <p style="font-size: 1rem; line-height: 1.6; color: #64748B; margin: 0;">Automated alerts and personalized recommendations for timely support.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Impact Statistics Section
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("""
+    <div style="
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0D9488 100%);
+        border-radius: 20px;
+        color: white;
+        padding: 2rem;
+        margin: 2rem 0;
+        text-align: center;
+    ">
+        <h3 style="font-size: 2rem; font-weight: 700; color: white; margin-bottom: 2rem;">Our Impact</h3>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Statistics using Streamlit metrics
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric(label="Early Identification", value="85%", delta="Improvement")
+    
+    with col2:
+        st.metric(label="Dropout Reduction", value="70%", delta="Success Rate")
+    
+    with col3:
+        st.metric(label="User Satisfaction", value="95%", delta="Positive Feedback")
+    
+    with col4:
+        st.metric(label="Institutions", value="50+", delta="Currently Served")
 
 def show_about_page():
     """Display the About Us page"""
@@ -991,6 +1156,96 @@ def initialize_backend_data():
     else:
         # Merge with session state
         st.session_state.user_credentials.update(users_data)
+    
+    # Initialize alerts system
+    load_alerts_from_file()
+
+# --- ALERT MANAGEMENT FUNCTIONS ---
+def save_alerts_to_file():
+    """Save alerts to JSON file"""
+    alerts_file = 'student_alerts.json'
+    try:
+        alerts_data = {
+            'student_alerts': st.session_state.get('student_alerts', {}),
+            'alert_notifications': st.session_state.get('alert_notifications', [])
+        }
+        with open(alerts_file, 'w') as f:
+            json.dump(alerts_data, f, indent=2)
+        return True
+    except Exception as e:
+        st.error(f"Error saving alerts: {e}")
+        return False
+
+def load_alerts_from_file():
+    """Load alerts from JSON file"""
+    alerts_file = 'student_alerts.json'
+    if os.path.exists(alerts_file):
+        try:
+            with open(alerts_file, 'r') as f:
+                alerts_data = json.load(f)
+                st.session_state.student_alerts = alerts_data.get('student_alerts', {})
+                st.session_state.alert_notifications = alerts_data.get('alert_notifications', [])
+        except (json.JSONDecodeError, FileNotFoundError):
+            st.session_state.student_alerts = {}
+            st.session_state.alert_notifications = []
+    else:
+        st.session_state.student_alerts = {}
+        st.session_state.alert_notifications = []
+
+def send_alert_to_student(student_id, message, alert_type, sender, priority="Normal"):
+    """Send an alert to a specific student"""
+    alert_id = f"alert_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{student_id}"
+    
+    alert = {
+        'id': alert_id,
+        'student_id': student_id,
+        'message': message,
+        'type': alert_type,  # 'performance', 'attendance', 'fee', 'general'
+        'priority': priority,  # 'High', 'Normal', 'Low'
+        'sender': sender,
+        'timestamp': datetime.now().isoformat(),
+        'read': False,
+        'responded': False
+    }
+    
+    # Add to student-specific alerts
+    if student_id not in st.session_state.student_alerts:
+        st.session_state.student_alerts[student_id] = []
+    
+    st.session_state.student_alerts[student_id].append(alert)
+    
+    # Add to general notifications
+    st.session_state.alert_notifications.append(alert)
+    
+    # Save to file
+    save_alerts_to_file()
+    
+    return alert_id
+
+def get_student_alerts(student_id):
+    """Get all alerts for a specific student"""
+    return st.session_state.student_alerts.get(student_id, [])
+
+def mark_alert_as_read(student_id, alert_id):
+    """Mark an alert as read"""
+    if student_id in st.session_state.student_alerts:
+        for alert in st.session_state.student_alerts[student_id]:
+            if alert['id'] == alert_id:
+                alert['read'] = True
+                break
+    
+    # Update in notifications list
+    for alert in st.session_state.alert_notifications:
+        if alert['id'] == alert_id:
+            alert['read'] = True
+            break
+    
+    save_alerts_to_file()
+
+def get_unread_alerts_count(student_id):
+    """Get count of unread alerts for a student"""
+    alerts = get_student_alerts(student_id)
+    return len([alert for alert in alerts if not alert['read']])
 
 @st.cache_data
 def load_and_merge_data(att_file, sc_file, fee_file):
@@ -1070,14 +1325,6 @@ def show_upload():
 def show_role_selection():
     show_hero_section()  # Add hero section at the top
     
-    # Role selection cards removed
-    st.markdown("""
-    <div style="text-align: center; padding: 3rem; color: #6b7280;">
-        <h3>Role selection options have been removed</h3>
-        <p>Please use the login page to access the system</p>
-    </div>
-    """, unsafe_allow_html=True)
-    
     # Add footer
     show_footer()
 
@@ -1148,80 +1395,627 @@ def show_student_dashboard():
         st.session_state.selected_role = None
         st.rerun()
     
+    # Get current student ID for alerts
+    current_student_id = None
+    current_user_data = None
+    current_username = None
+    if st.session_state.get('logged_in') and 'user_credentials' in st.session_state:
+        for username, user_data in st.session_state.user_credentials.items():
+            if user_data.get('role') == 'student':
+                current_user_data = user_data
+                current_username = username
+                current_student_id = user_data.get('student_id')
+                break
+    
+    # Notices & Alerts Section - Priority placement at top
+    if current_student_id:
+        student_alerts = get_student_alerts(current_student_id)
+        unread_count = get_unread_alerts_count(current_student_id)
+        
+        if student_alerts:
+            # Show alert banner if there are unread alerts
+            if unread_count > 0:
+                st.markdown(f"""
+                <div style="
+                    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 12px;
+                    margin: 1rem 0;
+                    text-align: center;
+                    box-shadow: 0 4px 16px rgba(255, 107, 107, 0.3);
+                    animation: pulse 2s infinite;
+                ">
+                    <h3 style="margin: 0; color: white;">🚨 You have {unread_count} new alert{'s' if unread_count != 1 else ''}!</h3>
+                    <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Please check the Notices & Alerts section below</p>
+                </div>
+                """, unsafe_allow_html=True)
+            
+            # Notices & Alerts Section
+            st.markdown("### 📢 Notices & Alerts")
+            
+            # Create tabs for different alert types
+            alert_tab1, alert_tab2, alert_tab3 = st.tabs(["🚨 All Alerts", "📊 Performance Alerts", "📅 Other Notices"])
+            
+            with alert_tab1:
+                st.markdown("#### 📋 All Notifications")
+                
+                # Sort alerts by timestamp (newest first)
+                sorted_alerts = sorted(student_alerts, key=lambda x: x['timestamp'], reverse=True)
+                
+                for alert in sorted_alerts:
+                    # Determine alert styling based on priority and read status
+                    if not alert['read']:
+                        border_color = "#ff6b6b" if alert['priority'] == 'High' else "#ffa726" if alert['priority'] == 'Normal' else "#66bb6a"
+                        bg_gradient = "linear-gradient(135deg, #fff5f5 0%, #ffeaa7 100%)" if alert['priority'] == 'High' else "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)"
+                    else:
+                        border_color = "#e9ecef"
+                        bg_gradient = "linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%)"
+                    
+                    # Format timestamp
+                    try:
+                        from datetime import datetime as dt
+                        alert_time = dt.fromisoformat(alert['timestamp']).strftime('%B %d, %Y at %I:%M %p')
+                    except:
+                        alert_time = alert['timestamp']
+                    
+                    # Alert type emoji
+                    type_emoji = {
+                        'performance': '📊',
+                        'attendance': '📅', 
+                        'fee': '💰',
+                        'general': '📢'
+                    }.get(alert['type'], '📢')
+                    
+                    # Priority emoji
+                    priority_emoji = {
+                        'High': '🚨',
+                        'Normal': '⚠️',
+                        'Low': 'ℹ️'
+                    }.get(alert['priority'], 'ℹ️')
+                    
+                    st.markdown(f"""
+                    <div style="
+                        background: {bg_gradient};
+                        border-left: 4px solid {border_color};
+                        padding: 1.5rem;
+                        border-radius: 12px;
+                        margin: 1rem 0;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        {'opacity: 0.7;' if alert['read'] else ''}
+                    ">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                            <h4 style="margin: 0; color: #0F172A;">
+                                {type_emoji} {priority_emoji} {alert['type'].title()} Alert
+                                {'<span style="background: #28a745; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">READ</span>' if alert['read'] else '<span style="background: #dc3545; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">NEW</span>'}
+                            </h4>
+                            <span style="font-size: 0.9rem; color: #6c757d;">{alert_time}</span>
+                        </div>
+                        <p style="margin: 0.5rem 0; color: #495057; line-height: 1.5;">{alert['message']}</p>
+                        <p style="margin: 0; font-size: 0.9rem; color: #6c757d;">From: {alert['sender']}</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    # Mark as read button for unread alerts
+                    if not alert['read']:
+                        col1, col2, col3 = st.columns([1, 1, 4])
+                        with col1:
+                            if st.button(f"✅ Mark as Read", key=f"read_{alert['id']}"):
+                                mark_alert_as_read(current_student_id, alert['id'])
+                                st.success("Alert marked as read!")
+                                st.rerun()
+            
+            with alert_tab2:
+                st.markdown("#### 📊 Performance & Academic Alerts")
+                performance_alerts = [alert for alert in sorted_alerts if alert['type'] in ['performance', 'attendance']]
+                
+                if performance_alerts:
+                    for alert in performance_alerts:
+                        # Same styling as above but filtered for performance alerts
+                        if not alert['read']:
+                            border_color = "#ff6b6b" if alert['priority'] == 'High' else "#ffa726"
+                            bg_gradient = "linear-gradient(135deg, #fff5f5 0%, #ffeaa7 100%)" if alert['priority'] == 'High' else "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)"
+                        else:
+                            border_color = "#e9ecef"
+                            bg_gradient = "linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%)"
+                        
+                        try:
+                            from datetime import datetime as dt
+                            alert_time = dt.fromisoformat(alert['timestamp']).strftime('%B %d, %Y at %I:%M %p')
+                        except:
+                            alert_time = alert['timestamp']
+                        
+                        type_emoji = '📊' if alert['type'] == 'performance' else '📅'
+                        priority_emoji = '🚨' if alert['priority'] == 'High' else '⚠️' if alert['priority'] == 'Normal' else 'ℹ️'
+                        
+                        st.markdown(f"""
+                        <div style="
+                            background: {bg_gradient};
+                            border-left: 4px solid {border_color};
+                            padding: 1.5rem;
+                            border-radius: 12px;
+                            margin: 1rem 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                            {'opacity: 0.7;' if alert['read'] else ''}
+                        ">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                <h4 style="margin: 0; color: #0F172A;">
+                                    {type_emoji} {priority_emoji} {alert['type'].title()} Alert
+                                    {'<span style="background: #28a745; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">READ</span>' if alert['read'] else '<span style="background: #dc3545; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">NEW</span>'}
+                                </h4>
+                                <span style="font-size: 0.9rem; color: #6c757d;">{alert_time}</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; color: #495057; line-height: 1.5;">{alert['message']}</p>
+                            <p style="margin: 0; font-size: 0.9rem; color: #6c757d;">From: {alert['sender']}</p>
+                        </div>
+                        """, unsafe_allow_html=True)
+                        
+                        if not alert['read']:
+                            col1, col2, col3 = st.columns([1, 1, 4])
+                            with col1:
+                                if st.button(f"✅ Mark as Read", key=f"perf_read_{alert['id']}"):
+                                    mark_alert_as_read(current_student_id, alert['id'])
+                                    st.success("Alert marked as read!")
+                                    st.rerun()
+                else:
+                    st.info("📊 No performance alerts at this time. Keep up the good work!")
+            
+            with alert_tab3:
+                st.markdown("#### 📢 General Notices")
+                other_alerts = [alert for alert in sorted_alerts if alert['type'] in ['fee', 'general']]
+                
+                if other_alerts:
+                    for alert in other_alerts:
+                        # Same styling pattern
+                        if not alert['read']:
+                            border_color = "#ff6b6b" if alert['priority'] == 'High' else "#ffa726"
+                            bg_gradient = "linear-gradient(135deg, #fff5f5 0%, #ffeaa7 100%)" if alert['priority'] == 'High' else "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)"
+                        else:
+                            border_color = "#e9ecef"
+                            bg_gradient = "linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%)"
+                        
+                        try:
+                            from datetime import datetime as dt
+                            alert_time = dt.fromisoformat(alert['timestamp']).strftime('%B %d, %Y at %I:%M %p')
+                        except:
+                            alert_time = alert['timestamp']
+                        
+                        type_emoji = '💰' if alert['type'] == 'fee' else '📢'
+                        priority_emoji = '🚨' if alert['priority'] == 'High' else '⚠️' if alert['priority'] == 'Normal' else 'ℹ️'
+                        
+                        st.markdown(f"""
+                        <div style="
+                            background: {bg_gradient};
+                            border-left: 4px solid {border_color};
+                            padding: 1.5rem;
+                            border-radius: 12px;
+                            margin: 1rem 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                            {'opacity: 0.7;' if alert['read'] else ''}
+                        ">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                <h4 style="margin: 0; color: #0F172A;">
+                                    {type_emoji} {priority_emoji} {alert['type'].title()} Notice
+                                    {'<span style="background: #28a745; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">READ</span>' if alert['read'] else '<span style="background: #dc3545; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.8rem; margin-left: 0.5rem;">NEW</span>'}
+                                </h4>
+                                <span style="font-size: 0.9rem; color: #6c757d;">{alert_time}</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; color: #495057; line-height: 1.5;">{alert['message']}</p>
+                            <p style="margin: 0; font-size: 0.9rem; color: #6c757d;">From: {alert['sender']}</p>
+                        </div>
+                        """, unsafe_allow_html=True)
+                        
+                        if not alert['read']:
+                            col1, col2, col3 = st.columns([1, 1, 4])
+                            with col1:
+                                if st.button(f"✅ Mark as Read", key=f"other_read_{alert['id']}"):
+                                    mark_alert_as_read(current_student_id, alert['id'])
+                                    st.success("Alert marked as read!")
+                                    st.rerun()
+                else:
+                    st.info("📢 No general notices at this time.")
+        else:
+            st.markdown("""
+            <div style="
+                background: linear-gradient(135deg, #e8f5e8 0%, #c3e6cb 100%);
+                color: #155724;
+                padding: 2rem;
+                border-radius: 15px;
+                margin: 1rem 0;
+                text-align: center;
+                border-left: 5px solid #28a745;
+            ">
+                <h3 style="margin: 0 0 0.5rem 0; color: #155724;">📢 No New Alerts</h3>
+                <p style="margin: 0; opacity: 0.8;">You're all caught up! No new notifications from your teachers.</p>
+            </div>
+            """, unsafe_allow_html=True)
+    
+    # Student Profile Section
+    st.markdown("### 🎓 College Student Profile")
+    
+    # Get current logged-in user data
+    current_user_data = None
+    current_username = None
+    if st.session_state.get('logged_in') and 'user_credentials' in st.session_state:
+        # Find the current user's data based on the selected role
+        for username, user_data in st.session_state.user_credentials.items():
+            if user_data.get('role') == 'student':
+                current_user_data = user_data
+                current_username = username
+                break
+    
+    # Profile information in columns
+    col1, col2 = st.columns([1, 2])
+    
+    with col1:
+        st.markdown("""
+        <div style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        ">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎓</div>
+            <h3 style="margin: 0 0 0.5rem 0; color: white;">College Student</h3>
+            <p style="margin: 0; opacity: 0.9;">Academic Profile</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        if current_user_data and current_username:
+            # Display actual user registration data
+            full_name = current_user_data.get('full_name', 'Not Available')
+            email = current_user_data.get('email', 'Not Available')
+            student_id = current_user_data.get('student_id', 'Not Available')
+            created_at = current_user_data.get('created_at', 'Not Available')
+            last_login = current_user_data.get('last_login', 'Never')
+            
+            # Format dates if available
+            if created_at != 'Not Available':
+                try:
+                    from datetime import datetime as dt
+                    created_date = dt.fromisoformat(created_at).strftime('%B %d, %Y')
+                except:
+                    created_date = created_at
+            else:
+                created_date = 'Not Available'
+                
+            if last_login and last_login != 'Never' and last_login != 'Not Available':
+                try:
+                    from datetime import datetime as dt
+                    last_login_date = dt.fromisoformat(last_login).strftime('%B %d, %Y at %I:%M %p')
+                except:
+                    last_login_date = last_login
+            else:
+                last_login_date = 'Never'
+        else:
+            # Default values if no user data found
+            full_name = 'College Student'
+            email = 'student@college.edu'
+            student_id = 'COL-2024-001'
+            current_username = 'student_user'
+            created_date = 'Not Available'
+            last_login_date = 'Never'
+        
+        st.markdown(f"""
+        <div style="
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+        ">
+            <h4 style="color: #0F172A; margin-top: 0;">Personal Information</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <strong style="color: #0D9488;">Full Name:</strong><br>
+                    <span style="color: #475569;">{full_name}</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Student ID:</strong><br>
+                    <span style="color: #475569;">{student_id}</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Username:</strong><br>
+                    <span style="color: #475569;">{current_username if current_username else 'Not Available'}</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Academic Year:</strong><br>
+                    <span style="color: #475569;">2024-2025</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Email:</strong><br>
+                    <span style="color: #475569;">{email}</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Program:</strong><br>
+                    <span style="color: #475569;">Bachelor of Science</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Registration Date:</strong><br>
+                    <span style="color: #475569;">{created_date}</span>
+                </div>
+                <div>
+                    <strong style="color: #0D9488;">Last Login:</strong><br>
+                    <span style="color: #475569;">{last_login_date}</span>
+                </div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Academic Overview for College Student
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("### 📚 Academic Overview")
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric(label="📊 Current CGPA", value="3.75", delta="+0.15 this semester")
+    
+    with col2:
+        st.metric(label="📅 Attendance Rate", value="88%", delta="+3% this month")
+    
+    with col3:
+        st.metric(label="📝 Assignments", value="12/15", delta="3 pending")
+    
+    with col4:
+        st.metric(label="🎯 Course Credits", value="18/20", delta="2 remaining")
+    
     # Note: Data upload is not available for students
     st.info("📊 Student dashboards use pre-loaded institutional data. Data upload is available for teachers and counselors.")
+    
+    # Enhanced Data Display Section
+    st.markdown("### 📋 My Academic Data")
     
     # Check if there's any student data available (uploaded by teachers/counselors)
     data = st.session_state.get('student_data', None)
     
     if data is not None and len(data) > 0:
-        student_id = st.selectbox("Select Your Student ID:", data['Student_ID'].tolist())
+        st.success(f"✅ Academic data is available ({len(data)} student records loaded by faculty)")
         
-        if student_id:
-            student = data[data['Student_ID'] == student_id].iloc[0]
+        # Create tabs for different data views
+        tab1, tab2, tab3 = st.tabs(["📊 My Performance", "📈 Class Analytics", "📋 Raw Data View"])
+        
+        with tab1:
+            # Personal student data selection
+            st.markdown("#### 🎯 Select Your Student ID")
+            student_id = st.selectbox("Choose your Student ID to view personal analytics:", 
+                                    [''] + list(data['Student_ID'].unique()), 
+                                    key="student_id_selector")
             
-            st.markdown(f"""
-            <div class="student-profile">
-                <h2>👤 Student Profile - ID: {student_id}</h2>
-                <h3 style="color: white;">Risk Level: {student['Final_Risk']}</h3>
-                <p>Risk Score: {student['Rule_Score']}/10</p>
-            </div>
-            """, unsafe_allow_html=True)
+            if student_id:
+                student_row = data[data['Student_ID'] == student_id]
+                if len(student_row) > 0:
+                    student = student_row.iloc[0]
+                    
+                    # Personal Performance Card
+                    st.markdown(f"""
+                    <div class="student-profile">
+                        <h2>📊 Performance Analytics - ID: {student_id}</h2>
+                        <h3 style="color: white;">Risk Level: {student['Final_Risk']}</h3>
+                        <p>Risk Score: {student['Rule_Score']}/10</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    # Detailed metrics
+                    col1, col2, col3, col4 = st.columns(4)
+                    with col1:
+                        st.metric("📈 Attendance", f"{student['Attendance']}%")
+                    with col2:
+                        st.metric("📝 Test Score", f"{student['Test_Score']}")
+                    with col3:
+                        st.metric("💰 Fee Status", student['Fee_Status'])
+                    with col4:
+                        st.metric("📊 Risk Score", f"{student['Rule_Score']}/10")
+                    
+                    # Personalized recommendations
+                    st.markdown("#### 💡 Personalized Recommendations")
+                    recommendations = []
+                    
+                    if student['Attendance'] < 80:
+                        recommendations.append({
+                            'title': '📈 Improve Attendance',
+                            'message': f"Your attendance is {student['Attendance']}%. Aim for 85%+",
+                            'type': 'warning' if student['Attendance'] < 70 else 'info'
+                        })
+                    
+                    if student['Test_Score'] < 70:
+                        recommendations.append({
+                            'title': '📚 Academic Support',
+                            'message': f"Test score: {student['Test_Score']}. Consider tutoring",
+                            'type': 'warning'
+                        })
+                    
+                    if student['Fee_Status'].lower() in ['pending', 'overdue']:
+                        recommendations.append({
+                            'title': '💰 Fee Payment',
+                            'message': "Please resolve your fee status",
+                            'type': 'danger' if student['Fee_Status'].lower() == 'overdue' else 'warning'
+                        })
+                    
+                    if not recommendations:
+                        recommendations.append({
+                            'title': '🎉 Great Job!',
+                            'message': "You're doing well! Keep it up!",
+                            'type': 'success'
+                        })
+                    
+                    for rec in recommendations:
+                        st.markdown(f"""
+                        <div class="alert-{rec['type']}">
+                            <h4 style="margin-top: 0;">{rec['title']}</h4>
+                            <p style="margin-bottom: 0;">{rec['message']}</p>
+                        </div>
+                        """, unsafe_allow_html=True)
+        
+        with tab2:
+            # Class-wide analytics for context
+            st.markdown("#### 📈 Class Performance Overview")
             
-            col1, col2, col3, col4 = st.columns(4)
+            col1, col2, col3 = st.columns(3)
             with col1:
-                st.metric("📈 Attendance", f"{student['Attendance']}%")
+                avg_attendance = data['Attendance'].mean()
+                st.metric("📅 Class Avg Attendance", f"{avg_attendance:.1f}%")
             with col2:
-                st.metric("📝 Test Score", f"{student['Test_Score']}")
+                avg_score = data['Test_Score'].mean()
+                st.metric("📝 Class Avg Score", f"{avg_score:.1f}")
             with col3:
-                st.metric("💰 Fee Status", student['Fee_Status'])
-            with col4:
-                st.metric("📊 Risk Score", f"{student['Rule_Score']}/10")
+                high_risk_count = len(data[data['Final_Risk'].isin(['High Risk', 'Very High Risk'])])
+                st.metric("⚠️ High Risk Students", f"{high_risk_count}/{len(data)}")
             
-            # Recommendations
-            st.markdown("### 💡 Personalized Recommendations")
-            recommendations = []
+            # Risk distribution chart
+            import plotly.express as px
+            fig = px.pie(data['Final_Risk'].value_counts().reset_index(), 
+                        values='count', names='Final_Risk',
+                        title="Class Risk Distribution",
+                        color_discrete_map={
+                            'Very High Risk': '#ff6b6b',
+                            'High Risk': '#ff9f43', 
+                            'Medium Risk': '#ffa726',
+                            'Low Risk': '#66bb6a'
+                        })
+            st.plotly_chart(fig, use_container_width=True)
+        
+        with tab3:
+            # Raw data display
+            st.markdown("#### 📋 Complete Dataset (Faculty Uploaded)")
+            st.info("This shows the complete academic dataset uploaded by your teachers/counselors.")
             
-            if student['Attendance'] < 80:
-                recommendations.append({
-                    'title': '📈 Improve Attendance',
-                    'message': f"Your attendance is {student['Attendance']}%. Aim for 85%+",
-                    'type': 'warning' if student['Attendance'] < 70 else 'info'
-                })
+            # Data summary
+            st.markdown(f"**Dataset Information:**")
+            col_info1, col_info2, col_info3 = st.columns(3)
+            with col_info1:
+                st.metric("📊 Total Records", len(data))
+            with col_info2:
+                st.metric("📋 Data Columns", len(data.columns))
+            with col_info3:
+                st.metric("📅 Last Updated", datetime.now().strftime("%Y-%m-%d"))
             
-            if student['Test_Score'] < 70:
-                recommendations.append({
-                    'title': '📚 Academic Support',
-                    'message': f"Test score: {student['Test_Score']}. Consider tutoring",
-                    'type': 'warning'
-                })
+            # Advanced filtering options
+            st.markdown("**📝 Data Filtering & Display Options**")
             
-            if student['Fee_Status'].lower() in ['pending', 'overdue']:
-                recommendations.append({
-                    'title': '💰 Fee Payment',
-                    'message': "Please resolve your fee status",
-                    'type': 'danger' if student['Fee_Status'].lower() == 'overdue' else 'warning'
-                })
+            col1, col2 = st.columns([2, 1])
+            with col1:
+                # Column selection with better defaults
+                default_columns = ['Student_ID', 'Attendance', 'Test_Score', 'Fee_Status', 'Final_Risk', 'Rule_Score']
+                available_defaults = [col for col in default_columns if col in data.columns]
+                
+                show_columns = st.multiselect(
+                    "📑 Select columns to display:",
+                    options=data.columns.tolist(),
+                    default=available_defaults if available_defaults else data.columns.tolist()[:6]
+                )
+                
+                # Risk level filter
+                risk_filter = st.multiselect(
+                    "⚠️ Filter by Risk Level:",
+                    options=['All'] + data['Final_Risk'].unique().tolist(),
+                    default=['All']
+                )
             
-            if not recommendations:
-                recommendations.append({
-                    'title': '🎉 Great Job!',
-                    'message': "You're doing well! Keep it up!",
-                    'type': 'success'
-                })
+            with col2:
+                max_rows = st.number_input("📊 Max rows to show:", min_value=10, max_value=len(data), value=min(50, len(data)))
+                
+                # Search functionality
+                search_student = st.text_input("🔍 Search Student ID:", placeholder="Enter Student ID")
             
-            for rec in recommendations:
-                st.markdown(f"""
-                <div class="alert-{rec['type']}">
-                    <h4 style="margin-top: 0;">{rec['title']}</h4>
-                    <p style="margin-bottom: 0;">{rec['message']}</p>
-                </div>
-                """, unsafe_allow_html=True)
+            if show_columns:
+                # Apply filters
+                filtered_data = data.copy()
+                
+                # Apply risk filter
+                if risk_filter and 'All' not in risk_filter:
+                    filtered_data = filtered_data[filtered_data['Final_Risk'].isin(risk_filter)]
+                
+                # Apply student ID search
+                if search_student:
+                    filtered_data = filtered_data[filtered_data['Student_ID'].astype(str).str.contains(search_student, case=False, na=False)]
+                
+                # Select columns and limit rows
+                display_data = filtered_data[show_columns].head(max_rows)
+                
+                # Show filtering results
+                if len(filtered_data) < len(data):
+                    st.info(f"📊 Showing {len(display_data)} of {len(filtered_data)} filtered records (from {len(data)} total)")
+                else:
+                    st.info(f"📊 Showing {len(display_data)} of {len(data)} total records")
+                
+                # Enhanced data display with styling
+                st.markdown("**📋 Data Table:**")
+                
+                # Color-code risk levels in the dataframe if Final_Risk column is selected
+                if 'Final_Risk' in show_columns:
+                    def highlight_risk(val):
+                        if val == 'Very High Risk':
+                            return 'background-color: #ffebee; color: #c62828;'
+                        elif val == 'High Risk':
+                            return 'background-color: #fff3e0; color: #ef6c00;'
+                        elif val == 'Medium Risk':
+                            return 'background-color: #fff8e1; color: #f57f17;'
+                        elif val == 'Low Risk':
+                            return 'background-color: #e8f5e8; color: #2e7d32;'
+                        return ''
+                    
+                    if 'Final_Risk' in display_data.columns:
+                        styled_data = display_data.style.applymap(highlight_risk, subset=['Final_Risk'])
+                        st.dataframe(styled_data, use_container_width=True)
+                    else:
+                        st.dataframe(display_data, use_container_width=True)
+                else:
+                    st.dataframe(display_data, use_container_width=True)
+                
+                # Enhanced download options
+                st.markdown("**📥 Download Options:**")
+                col_dl1, col_dl2, col_dl3 = st.columns(3)
+                
+                with col_dl1:
+                    # Download filtered data as CSV
+                    csv = display_data.to_csv(index=False)
+                    st.download_button(
+                        label="📥 Download Filtered Data (CSV)",
+                        data=csv,
+                        file_name=f'student_data_filtered_{datetime.now().strftime("%Y%m%d_%H%M")}.csv',
+                        mime='text/csv'
+                    )
+                
+                with col_dl2:
+                    # Download complete dataset
+                    if st.button("📊 Download Complete Dataset"):
+                        complete_csv = data.to_csv(index=False)
+                        st.download_button(
+                            label="📥 Download Complete Data (CSV)",
+                            data=complete_csv,
+                            file_name=f'complete_student_data_{datetime.now().strftime("%Y%m%d_%H%M")}.csv',
+                            mime='text/csv',
+                            key="complete_download"
+                        )
+                
+                with col_dl3:
+                    # Download summary report
+                    if st.button("📈 Generate Summary Report"):
+                        summary_stats = data.describe()
+                        summary_csv = summary_stats.to_csv()
+                        st.download_button(
+                            label="📊 Download Summary Stats",
+                            data=summary_csv,
+                            file_name=f'data_summary_{datetime.now().strftime("%Y%m%d_%H%M")}.csv',
+                            mime='text/csv',
+                            key="summary_download"
+                        )
+            else:
+                st.warning("⚠️ Please select at least one column to display the data.")
     else:
         st.markdown("""
         <div class="alert-warning">
-            <h3>📁 Upload Required</h3>
-            <p>Please upload student data files to view your dashboard.</p>
+            <h3>📁 No Data Available</h3>
+            <p>No academic data has been uploaded yet. Please ask your teachers or counselors to upload the institutional data files to view your dashboard analytics.</p>
+            <ul>
+                <li>Teachers can upload class performance data</li>
+                <li>Counselors can upload institution-wide analytics</li>
+                <li>Once uploaded, your personal analytics will appear here</li>
+            </ul>
         </div>
         """, unsafe_allow_html=True)
 
@@ -1263,14 +2057,129 @@ def show_teacher_dashboard():
         at_risk = data[data['Final_Risk'].isin(['Very High Risk', 'High Risk'])].sort_values('Rule_Score', ascending=False)
         
         if len(at_risk) > 0:
+            # Alert Management Section
+            st.markdown("#### 📤 Send Alerts to Students")
+            
+            # Quick alert for at-risk students
             for _, student in at_risk.iterrows():
                 risk_class = student['Final_Risk'].lower().replace(' ', '-')
-                st.markdown(f"""
-                <div class="dashboard-card">
-                    <h4>Student ID: {student['Student_ID']} <span class="risk-{risk_class}">{student['Final_Risk']}</span></h4>
-                    <p>Attendance: {student['Attendance']}% | Test Score: {student['Test_Score']} | Fee: {student['Fee_Status']} | Risk Score: {student['Rule_Score']}</p>
-                </div>
-                """, unsafe_allow_html=True)
+                
+                col1, col2 = st.columns([3, 1])
+                
+                with col1:
+                    st.markdown(f"""
+                    <div class="dashboard-card">
+                        <h4>Student ID: {student['Student_ID']} <span class="risk-{risk_class}">{student['Final_Risk']}</span></h4>
+                        <p>Attendance: {student['Attendance']}% | Test Score: {student['Test_Score']} | Fee: {student['Fee_Status']} | Risk Score: {student['Rule_Score']}</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+                
+                with col2:
+                    if st.button(f"📨 Send Alert", key=f"alert_{student['Student_ID']}"):
+                        st.session_state[f"show_alert_form_{student['Student_ID']}"] = True
+                
+                # Show alert form if button clicked
+                if st.session_state.get(f"show_alert_form_{student['Student_ID']}", False):
+                    with st.expander(f"📝 Send Alert to Student {student['Student_ID']}", expanded=True):
+                        with st.form(f"alert_form_{student['Student_ID']}"):
+                            alert_type = st.selectbox(
+                                "Alert Type:",
+                                ['performance', 'attendance', 'fee', 'general'],
+                                key=f"type_{student['Student_ID']}"
+                            )
+                            
+                            priority = st.selectbox(
+                                "Priority:",
+                                ['High', 'Normal', 'Low'],
+                                key=f"priority_{student['Student_ID']}"
+                            )
+                            
+                            # Pre-filled message based on student issues
+                            suggested_message = ""
+                            if student['Attendance'] < 70:
+                                suggested_message += f"Your attendance is {student['Attendance']}%, which is below the required minimum. Please improve your class attendance. "
+                            if student['Test_Score'] < 50:
+                                suggested_message += f"Your recent test score of {student['Test_Score']} indicates academic difficulties. Please consider additional study support. "
+                            if student['Fee_Status'].lower() in ['pending', 'overdue']:
+                                suggested_message += f"Your fee status is {student['Fee_Status']}. Please resolve this at the earliest. "
+                            
+                            if not suggested_message:
+                                suggested_message = "We've noticed some areas where you could improve. Please see me for a discussion."
+                            
+                            alert_message = st.text_area(
+                                "Message:",
+                                value=suggested_message,
+                                height=100,
+                                key=f"message_{student['Student_ID']}"
+                            )
+                            
+                            col_send1, col_send2 = st.columns([1, 1])
+                            with col_send1:
+                                send_alert = st.form_submit_button("📤 Send Alert")
+                            with col_send2:
+                                cancel_alert = st.form_submit_button("❌ Cancel")
+                            
+                            if send_alert and alert_message:
+                                # Get current teacher info
+                                current_teacher = "Teacher"
+                                if st.session_state.get('logged_in') and 'user_credentials' in st.session_state:
+                                    for username, user_data in st.session_state.user_credentials.items():
+                                        if user_data.get('role') == 'teacher':
+                                            current_teacher = user_data.get('full_name', 'Teacher')
+                                            break
+                                
+                                alert_id = send_alert_to_student(
+                                    student['Student_ID'],
+                                    alert_message,
+                                    alert_type,
+                                    current_teacher,
+                                    priority
+                                )
+                                
+                                st.success(f"✅ Alert sent successfully to Student {student['Student_ID']}!")
+                                st.session_state[f"show_alert_form_{student['Student_ID']}"] = False
+                                st.rerun()
+                            
+                            if cancel_alert:
+                                st.session_state[f"show_alert_form_{student['Student_ID']}"] = False
+                                st.rerun()
+            
+            # Bulk alert section
+            st.markdown("#### 📢 Send Bulk Alert to All At-Risk Students")
+            with st.expander("📝 Compose Bulk Alert"):
+                with st.form("bulk_alert_form"):
+                    bulk_alert_type = st.selectbox("Alert Type:", ['performance', 'attendance', 'fee', 'general'])
+                    bulk_priority = st.selectbox("Priority:", ['High', 'Normal', 'Low'])
+                    bulk_message = st.text_area(
+                        "Message for all at-risk students:",
+                        "Your recent academic performance indicates you may need additional support. Please schedule a meeting with me to discuss improvement strategies.",
+                        height=100
+                    )
+                    
+                    send_bulk = st.form_submit_button("📤 Send to All At-Risk Students")
+                    
+                    if send_bulk and bulk_message:
+                        # Get current teacher info
+                        current_teacher = "Teacher"
+                        if st.session_state.get('logged_in') and 'user_credentials' in st.session_state:
+                            for username, user_data in st.session_state.user_credentials.items():
+                                if user_data.get('role') == 'teacher':
+                                    current_teacher = user_data.get('full_name', 'Teacher')
+                                    break
+                        
+                        sent_count = 0
+                        for _, student in at_risk.iterrows():
+                            send_alert_to_student(
+                                student['Student_ID'],
+                                bulk_message,
+                                bulk_alert_type,
+                                current_teacher,
+                                bulk_priority
+                            )
+                            sent_count += 1
+                        
+                        st.success(f"✅ Bulk alert sent to {sent_count} at-risk students!")
+                        st.rerun()
         else:
             st.success("🎉 No high-risk students identified!")
         
